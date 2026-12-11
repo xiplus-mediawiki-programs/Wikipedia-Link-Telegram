@@ -368,6 +368,7 @@ if ($method == 'POST') {
 			$urls = [];
 			$urlsinfo = [];
 			foreach ($m[1] as $temp) {
+				$temp = str_replace(["\r", "\n"], '', $temp);
 				$articlepath = $data['articlepath'];
 				$no404 = false;
 				if (preg_match("/^\[\[([^|#]+)(?:#([^|]+))?.*?]]$/", $temp, $m2)) {
@@ -445,6 +446,9 @@ if ($method == 'POST') {
 					continue;
 				}
 				$url = mediawikiurlencode($articlepath, $prefix . $page, $section);
+				if (isset($urlsinfo[$url])) {
+					continue;
+				}
 				$urls[] = $url;
 				$urlsinfo[$url] = ['page' => $page, 'articlepath' => $articlepath, 'no404' => $no404];
 			}
