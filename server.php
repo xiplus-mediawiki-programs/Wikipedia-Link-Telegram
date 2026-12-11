@@ -556,14 +556,14 @@ if ($method == 'POST') {
 	$sth->bindValue(':chatname', $data['chatname']);
 	$sth->bindValue(':mode', $data['mode']);
 	$sth->bindValue(':regex', $data['regex']);
-	$sth->bindValue(':404', $data['404']);
-	$sth->bindValue(':cmdadminonly', $data['cmdadminonly']);
+	$sth->bindValue(':404', (int) $data['404']);
+	$sth->bindValue(':cmdadminonly', (int) $data['cmdadminonly']);
 	$sth->bindValue(':articlepath', $data['articlepath']);
 	$sth->bindValue(':lastuse', $data['lastuse']);
 	$sth->bindValue(':stoptime', $data['stoptime']);
-	$sth->bindValue(':pagepreview', $data['pagepreview']);
-	$sth->bindValue(':leave', $data['leave']);
-	$sth->bindValue(':noautoleave', $data['noautoleave']);
+	$sth->bindValue(':pagepreview', (int) $data['pagepreview']);
+	$sth->bindValue(':leave', (int) $data['leave']);
+	$sth->bindValue(':noautoleave', (int) $data['noautoleave']);
 	$sth->bindValue(':chatid', $chat_id);
 	$sth->execute();
 }
