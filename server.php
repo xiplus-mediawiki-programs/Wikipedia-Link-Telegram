@@ -250,7 +250,8 @@ if ($method == 'POST') {
 					"/optout 停用部分連結回覆(參數設定，使用正規表達式)\n" .
 					"/404 檢測頁面存在(開啟時回應會較慢)\n" .
 					"/pagepreview 連結預覽(僅有一個連結時會預覽)\n" .
-					"/articlepath 變更文章路徑\n";
+					"/articlepath 變更文章路徑\n" .
+					"/link 直接回覆頁面連結(參數設定，例如 /link Test)\n";
 				if ($chat_id < 0) {
 					$response .= "/cmdadminonly 調整是否只有管理員才可變更設定\n";
 				}
@@ -339,6 +340,25 @@ if ($method == 'POST') {
 					}
 				}
 				WriteLog($sourcetext . "\n" . $text, 'whatis');
+			} elseif (($chat_id > 0 && $cmd === '/link') || $cmd === '/link@WikipediaLinkBot') {
+				$arg = trim($arg);
+				if ($arg === '') {
+					$response = "此指令需包含一個參數為頁面名稱\n" .
+						'範例：/link Test';
+					WriteLog($sourcetext . "\n" . $text, 'link_no_arg');
+				} else {
+					$articlepath = $data['articlepath'];
+					$no404 = false;
+					$parts = explode('#', $arg, 2);
+					$page = trim($parts[0]);
+					$section = isset($parts[1]) ? trim($parts[1]) : '';
+
+					$C['specialrule']($chat_id, $articlepath, $page, $no404);
+
+					$response = htmlspecialchars(mediawikiurlencode($articlepath, $page, $section));
+					$data['lastuse'] = $nowtimestr;
+					WriteLog($sourcetext . "\n" . $text, 'link');
+				}
 			}
 			if ($response !== '') {
 				$commend = 'curl https://api.telegram.org/bot' . $C['token'] . '/sendMessage -d "chat_id=' . $chat_id . '&reply_to_message_id=' . $input['message']['message_id'] . '&disable_web_page_preview=1&parse_mode=HTML&text=' . urlencode($response) . '"';

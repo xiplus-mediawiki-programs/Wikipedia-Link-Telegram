@@ -17,6 +17,7 @@ Telegram中文維基百科連結Bot
 * ```/404``` 檢測頁面存在（開啟時回應會較慢）
 * ```/pagepreview``` 連結預覽（僅有一個連結時會預覽）
 * ```/articlepath``` 變更文章路徑
+* ```/link``` 直接回覆頁面連結（參數設定，例如 ```/link Test``` 回覆 ```https://zh.wikipedia.org/wiki/Test```）
 * ```/cmdadminonly``` 調整是否只有管理員才可變更設定（此指令僅群聊有用）
 
 請注意在群聊內使用指令必須 @ 機器人 username，例如```/settings@WikipediaLinkBot```
